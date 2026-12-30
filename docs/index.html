@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpticSpectrum - Clinical Color Blindness Test & Vision Suite</title>
+    <meta name="description" content="Clinical-grade Color Blindness Test suite for Android. Features Ishihara 38-Plate, Farnsworth D-15, Anomaloscope, Lantern Test, and Real-Time Assistive AI Camera.">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OpticSpectrum - Clinical Color Blindness Test & Vision Suite">
+    <meta property="og:description" content="Detect, diagnose, and simulate color vision deficiencies with clinical-grade ophthalmic tests and real-time assistive camera tools.">
+    <meta property="og:url" content="https://play.google.com/store/apps/details?id=com.trident.colortest">
+
+    <style>
+        :root {
+            --bg-dark: #0B0F19;
+            --bg-card: #1E293B;
+            --bg-card-hover: #334155;
+            --accent-teal: #008577;
+            --accent-cyan: #38BDF8;
+            --accent-green: #10B981;
+            --accent-coral: #FF5252;
+            --accent-purple: #8B5CF6;
+            --text-main: #F8FAFC;
+            --text-sub: #94A3B8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #7dd3fc;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-teal);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0, 133, 119, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #00695c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 133, 119, 0.6);
+        }
+
+        .btn-play {
+            background: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 14px 28px;
+            font-size: 16px;
+        }
+
+        .btn-play:hover {
+            background: #334155;
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FFFFFF 30%, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-sub);
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin: 0;
+        }
+
+        /* Hero Preview Card */
+        .preview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .plate-mockup {
+            width: 100%;
+            height: 280px;
+            background: #0f172a;
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .ishihara-plate {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #334155 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(0, 133, 119, 0.2);
+            position: relative;
+        }
+
+        .plate-number {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--accent-coral);
+            letter-spacing: -2px;
+            text-shadow: 0 0 10px rgba(255, 82, 82, 0.5);
+        }
+
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 56px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-sub);
+            font-size: 16px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: rgba(30, 41, 59, 0.4);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .icon-teal { background: rgba(0, 133, 119, 0.2); color: var(--accent-teal); }
+        .icon-blue { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); }
+        .icon-amber { background: rgba(245, 158, 11, 0.2); color: #F59E0B; }
+        .icon-purple { background: rgba(139, 92, 246, 0.2); color: var(--accent-purple); }
+        .icon-green { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .icon-coral { background: rgba(255, 82, 82, 0.2); color: var(--accent-coral); }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 80px 0;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            position: relative;
+        }
+
+        .step-num {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 36px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+
+        /* FAQ Accordion */
+        .faq {
+            padding: 80px 0;
+            background: rgba(30, 41, 59, 0.3);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            padding: 0 24px 20px;
+            color: var(--text-sub);
+            font-size: 14px;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Bottom CTA */
+        .cta-banner {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 133, 119, 0.2), rgba(139, 92, 246, 0.2));
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cta-banner h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-banner p {
+            color: var(--text-sub);
+            font-size: 18px;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background: var(--bg-dark);
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+
+        .footer-column h4 {
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            max-width: 720px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 36px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .feature-grid, .steps-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </div>
+                <span>OpticSpectrum</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Tests Suite</a></li>
+                <li><a href="#camera">AI Camera</a></li>
+                <li><a href="#how">How it Works</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#" onclick="openModal('privacyModal'); return false;">Privacy</a></li>
+            </ul>
+            <a href="https://play.google.com/store/apps/details?id=com.trident.colortest" target="_blank" class="btn btn-primary">Get the App</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge-group">
+                    <span class="badge">Clinical Grade</span>
+                    <span class="badge">Privacy First</span>
+                    <span class="badge">100% Offline</span>
+                    <span class="badge">PDF Export</span>
+                </div>
+                <h1>Clinical Color Vision Testing & Real-Time AI Assist</h1>
+                <p>Detect Protanopia, Deuteranopia, and Tritanopia with 6 ophthalmic tests including Ishihara 38-Plate, Farnsworth D-15, and Rayleigh Anomaloscope. Features real-time AI color simulation & voice reader.</p>
+
+                <div class="hero-actions">
+                    <a href="https://play.google.com/store/apps/details?id=com.trident.colortest" target="_blank" class="btn btn-play">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L18.81,13.97C20.09,13.23 20.09,10.77 18.81,10.03L16.81,8.88L14.81,10.88L14.81,13.12L16.81,15.12M4.61,1.14L14.1,10.63L12,12.73L2.5,3.23C2.86,2.32 3.63,1.46 4.61,1.14M4.61,22.86C3.63,22.54 2.86,21.68 2.5,20.77L12,11.27L14.1,13.37L4.61,22.86Z"/>
+                        </svg>
+                        Get it on Google Play
+                    </a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>6</h3>
+                        <p>Clinical Tests</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>38</h3>
+                        <p>Ishihara Plates</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>100%</h3>
+                        <p>Offline & Private</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>0</h3>
+                        <p>Sign-ups Required</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Interactive Preview -->
+            <div class="preview-card">
+                <div class="preview-header">
+                    <span style="font-weight: 700; color: var(--accent-cyan);">Ishihara Plate 12 of 38</span>
+                    <span style="font-size: 12px; color: var(--text-sub);">Protan / Deutan Diagnosis</span>
+                </div>
+                <div class="plate-mockup">
+                    <div class="ishihara-plate">
+                        <div class="plate-number">74</div>
+                    </div>
+                </div>
+                <div style="margin-top: 16px; display: flex; justify-content: space-between; font-size: 13px; color: var(--text-sub);">
+                    <span>Normal Vision: 74</span>
+                    <span style="color: var(--accent-coral);">Red-Green Blind: 21</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Clinical Ophthalmic Suite</h2>
+                <p>Designed according to international optical standards for accurate vision screening, detailed severity charting, and real-time color assistance.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon icon-teal">📋</div>
+                    <h3>Ishihara 38-Plate Test</h3>
+                    <p>Complete 38-plate digital Ishihara series to identify red-green deficiency types, mild vs severe protan/deutan anomalies.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon icon-blue">📊</div>
+                    <h3>Farnsworth D-15 Test</h3>
+                    <p>15-cap hue ordering arrangement test with real-time confusion line charting for Protan, Deutan, and Tritan axis detection.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon icon-amber">🔬</div>
+                    <h3>Rayleigh Anomaloscope</h3>
+                    <p>Precision spectral matching simulation measuring exact anomaly quotient (AQ) to differentiate protanomalous & deutanomalous vision.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon icon-purple">🟦</div>
+                    <h3>Tritan (Blue-Yellow) Test</h3>
+                    <p>Dedicated diagnostic test for rare Tritanopia & Tritanomaly blue-yellow color vision deficiencies.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon icon-green">🚦</div>
+                    <h3>Farnsworth Lantern Test</h3>
+                    <p>Standard transport safety test for aviation, maritime, and railway signal light identification (Red, Green, Yellow).</p>
+                </div>
+
+                <div class="feature-card" id="camera">
+                    <div class="feature-icon icon-coral">📷</div>
+                    <h3>AI Camera & Voice Reader</h3>
+                    <p>Live camera color name identifier, real-time vision simulation filters (Protan/Deutan/Tritan), and voice readout assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Simple 3-step ophthalmic evaluation and instant printable medical PDF reports.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <h3>Select Test Suite</h3>
+                    <p>Choose from Ishihara 38-Plate, Farnsworth D-15, Anomaloscope, Tritan, or Lantern tests depending on your diagnostic goals.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <h3>Complete Evaluation</h3>
+                    <p>Respond to plates, arrange color caps, or match spectral lights in controlled lighting conditions.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <h3>Export PDF Report</h3>
+                    <p>Get instant clinical diagnostic analysis, anomaly severity index, confusion line graphs, and printable PDF reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about OpticSpectrum diagnostic tests and privacy.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is OpticSpectrum free to use?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        Yes, OpticSpectrum is completely free to download and use on Android devices. All diagnostic tests are fully unlocked.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Does the app require an internet connection or account?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        No. All tests, scoring algorithms, and camera vision tools operate 100% offline on your device without requiring any sign-up or user registration.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How accurate are the digital tests?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        OpticSpectrum implements exact digital reproductions of standard Ishihara plates, Farnsworth D-15, and Lantern tests. For highest accuracy, set your screen brightness to maximum in a well-lit environment.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is my vision data private?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        Yes. All test results and PDF reports are stored exclusively on your local device. We do not collect or transmit any personal vision data.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Test Your Color Vision Today</h2>
+            <p>Download OpticSpectrum free on Google Play. Comprehensive vision testing & real-time camera assistance.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.trident.colortest" target="_blank" class="btn btn-primary" style="padding: 16px 36px; font-size: 18px;">
+                Get it on Google Play
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <span>OpticSpectrum</span>
+                    </div>
+                    <p>Clinical Color Blindness Test Suite & Real-Time AI Camera Assistive Tool for Android.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#features">Diagnostic Tests</a></li>
+                        <li><a href="#camera">AI Camera Tool</a></li>
+                        <li><a href="#how">How It Works</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#" onclick="openModal('privacyModal'); return false;">Privacy Policy</a></li>
+                        <li><a href="#" onclick="openModal('termsModal'); return false;">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:trident.inc01@gmail.com">Contact Support</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.trident.colortest" target="_blank">Google Play Listing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Trident Inc. All rights reserved.</span>
+                <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal" id="privacyModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('privacyModal')">&times;</button>
+            <h2 style="margin-bottom: 16px; color: var(--accent-cyan);">Privacy Policy</h2>
+            <p style="margin-bottom: 12px; color: var(--text-sub);">Last updated: January 2026</p>
+            <div style="font-size: 14px; color: var(--text-sub); display: flex; flex-direction: column; gap: 14px;">
+                <p><strong>Trident Inc.</strong> built the OpticSpectrum (Color Blindness Test) app as a Free application. This SERVICE is provided by Trident Inc. at no cost and is intended for use as is.</p>
+                <p><strong>Data Collection & Privacy:</strong> We do not collect, store, or transmit any personally identifiable information or personal vision test data. All diagnostic scoring, plate results, camera color reads, and PDF reports are generated and stored locally on your Android device.</p>
+                <p><strong>Ad Networks & Analytics:</strong> The app utilizes Google AdMob to display non-intrusive advertisements. AdMob may process device identifiers according to Google's Privacy Policy to serve ads in compliance with COPPA and GDPR regulations.</p>
+                <p><strong>Contact Us:</strong> If you have any questions or suggestions regarding our Privacy Policy, do not hesitate to contact us at trident.inc01@gmail.com.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('termsModal')">&times;</button>
+            <h2 style="margin-bottom: 16px; color: var(--accent-cyan);">Terms of Service</h2>
+            <div style="font-size: 14px; color: var(--text-sub); display: flex; flex-direction: column; gap: 14px;">
+                <p>By downloading or using OpticSpectrum, these terms will automatically apply to you.</p>
+                <p><strong>Medical Disclaimer:</strong> OpticSpectrum is designed for educational, self-assessment, and screening purposes only. It does not replace professional ophthalmic examination or formal medical diagnosis by a licensed eye care specialist.</p>
+                <p><strong>License:</strong> Trident Inc. grants you a personal, non-transferable, non-exclusive license to use the application on Android devices in accordance with these Terms.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Accordion Toggle
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Modal Functions
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
